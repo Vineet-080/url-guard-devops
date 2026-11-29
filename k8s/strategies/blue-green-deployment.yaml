@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: url-guard-api
-          image: your-dockerhub-user/url-guard-api:1.0.0
+          image: url-guard-api:1.0.0
           ports:
             - containerPort: 8000
 ---
@@ -46,6 +46,6 @@ spec:
     spec:
       containers:
         - name: url-guard-api
-          image: your-dockerhub-user/url-guard-api:2.0.0
+          image: url-guard-api:2.0.0
           ports:
             - containerPort: 8000

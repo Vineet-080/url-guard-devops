@@ -31,7 +31,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: url-guard-api
-          image: your-dockerhub-user/url-guard-api:latest
+          image: url-guard-api:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
