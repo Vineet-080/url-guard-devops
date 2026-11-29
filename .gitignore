@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.terraform/
+*.tfstate
+*.tfstate.*
+backend/data/
+backend/test-results.xml
+.DS_Store

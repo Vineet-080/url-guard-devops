@@ -1,0 +1,26 @@
+---
+- name: Install Kubernetes CLI and Node Components
+  hosts: all
+  become: true
+  tasks:
+    - name: Disable swap for Kubernetes compatibility
+      command: swapoff -a
+      changed_when: false
+
+    - name: Install transport packages
+      apt:
+        name:
+          - apt-transport-https
+          - ca-certificates
+          - curl
+        state: present
+        update_cache: true
+
+    - name: Ensure kubelet, kubeadm, and kubectl are installed (if repo configured)
+      apt:
+        name:
+          - kubelet
+          - kubeadm
+          - kubectl
+        state: present
+      ignore_errors: true

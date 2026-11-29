@@ -1,0 +1,9 @@
+url,label
+https://docs.python.org/3/library/json.html,safe
+https://github.com/tiangolo/fastapi,safe
+https://developer.chrome.com/docs/extensions/mv3/,safe
+http://192.168.1.45/paypal/login/verify-account.php?id=99281,malicious
+http://secure-login-update-paypal.tk/webscr/confirm?session=88371,malicious
+http://xn--pple-43d.com/icloud/unlock/verify-credential,malicious
+https://account-verify-microsoft-office365-login.xyz/auth?urgent=1,malicious
+http://bit.ly/3xFakeVerifyLogin,malicious

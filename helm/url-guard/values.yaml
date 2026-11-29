@@ -1,0 +1,11 @@
+replicaCount: 2
+
+image:
+  repository: your-dockerhub-user/url-guard-api
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 8000
+  nodePort: 30080

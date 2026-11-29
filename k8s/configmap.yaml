@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: url-guard-config
+  namespace: url-guard
+data:
+  URL_GUARD_DB_PATH: "/app/data/url_guard.db"
+  URL_GUARD_TOKEN_TTL: "86400"
+  LOG_LEVEL: "INFO"

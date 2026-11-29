@@ -1,0 +1,39 @@
+{
+  "title": "URL Guard — Application & Container Metrics",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total URL Predictions",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(url_guard_predictions_total)", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Predictions by Verdict (Safe vs Malicious)",
+      "gridPos": { "h": 6, "w": 10, "x": 6, "y": 0 },
+      "targets": [{ "expr": "rate(url_guard_predictions_total[5m])", "legendFormat": "{{verdict}} ({{mode}})", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Prediction Latency (p95 seconds)",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 6 },
+      "targets": [{ "expr": "histogram_quantile(0.95, rate(url_guard_prediction_latency_seconds_bucket[5m]))", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Process CPU & Resident Memory",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 6 },
+      "targets": [
+        { "expr": "rate(process_cpu_seconds_total[1m])", "legendFormat": "CPU sec/s", "refId": "A" },
+        { "expr": "process_resident_memory_bytes / 1024 / 1024", "legendFormat": "Memory (MB)", "refId": "B" }
+      ]
+    }
+  ]
+}

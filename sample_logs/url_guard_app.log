@@ -1,0 +1,7 @@
+2026-11-29 14:26:51,632 [INFO] No pre-trained model file found; using heuristic fallback detector.
+2026-11-29 14:26:52,104 [INFO] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-11-29 14:26:58,412 [INFO] POST /auth/register -> 201 Created (user=devops_tester)
+2026-11-29 14:26:59,019 [INFO] POST /auth/login -> 200 OK (user=devops_tester)
+2026-11-29 14:27:01,330 [INFO] POST /rules -> 201 Created (pattern=custom-phish-test.tk, action=block)
+2026-11-29 14:27:03,845 [INFO] POST /predict -> 200 OK (url=http://192.168.1.45/paypal/login, verdict=malicious, confidence=0.81)
+2026-11-29 14:27:05,112 [INFO] GET /metrics -> 200 OK (prometheus scrape)

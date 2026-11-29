@@ -1,0 +1,62 @@
+services:
+  url-guard-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: url-guard-api
+    ports:
+      - "8000:8000"
+    environment:
+      - URL_GUARD_DB_PATH=/app/data/url_guard.db
+      - URL_GUARD_SECRET_KEY=${URL_GUARD_SECRET_KEY:-change-me-in-production}
+    volumes:
+      - url_guard_data:/app/data
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        tag: url_guard.api
+    depends_on:
+      - fluentd
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: url-guard-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - url-guard-api
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: url-guard-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./monitoring/grafana-provisioning.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./monitoring/grafana-dashboard.json:/var/lib/grafana/dashboards/url-guard.json:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  fluentd:
+    image: fluent/fluentd:v1.16-1
+    container_name: url-guard-fluentd
+    ports:
+      - "24224:24224"
+      - "24224:24224/udp"
+    volumes:
+      - ./logging/fluentd/fluent.conf:/fluentd/etc/fluent.conf:ro
+      - fluentd_logs:/fluentd/log
+    restart: unless-stopped
+
+volumes:
+  url_guard_data:
+  fluentd_logs:

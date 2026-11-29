@@ -1,0 +1,24 @@
+---
+- name: Deploy URL Guard Application and Manage Configuration
+  hosts: all
+  become: false
+  vars:
+    app_dir: "{{ playbook_dir }}/../.."
+  tasks:
+    - name: Ensure backend data directory exists
+      file:
+        path: "{{ app_dir }}/backend/data"
+        state: directory
+        mode: "0755"
+
+    - name: Deploy URL Guard stack via Docker Compose
+      command: docker compose up -d --build
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Verify /health endpoint responds
+      uri:
+        url: http://127.0.0.1:8000/health
+        status_code: 200
+      retries: 5
+      delay: 3
