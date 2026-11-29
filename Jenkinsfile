@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "your-dockerhub-user/url-guard-api"
+        IMAGE_NAME = "vineettailor08/url-guard-api"
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
         SONAR_PROJECT_KEY = "url-guard-devops"
         K8S_NAMESPACE = "url-guard"
