@@ -3,6 +3,12 @@
   hosts: all
   become: true
   tasks:
+    - name: Check if Docker is already installed
+      command: which docker
+      register: docker_check
+      ignore_errors: true
+      changed_when: false
+
     - name: Install prerequisite packages
       apt:
         name:
@@ -11,6 +17,7 @@
           - gnupg
         state: present
         update_cache: true
+      when: docker_check.rc != 0
 
     - name: Install Docker and Docker Compose plugin
       apt:
@@ -18,6 +25,7 @@
           - docker.io
           - docker-compose-v2
         state: present
+      when: docker_check.rc != 0
 
     - name: Ensure Docker service is started and enabled
       service:

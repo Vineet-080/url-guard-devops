@@ -33,6 +33,7 @@ resource "kubernetes_deployment" "this" {
         container {
           name  = "url-guard-api"
           image = var.image
+          image_pull_policy = "IfNotPresent"
           port {
             container_port = 8000
           }
